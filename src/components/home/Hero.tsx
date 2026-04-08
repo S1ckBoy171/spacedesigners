@@ -1,60 +1,68 @@
 "use client";
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import gsap from 'gsap';
-import { ArrowDown } from 'lucide-react';
+import Iridescence from '@/components/backgrounds/Iridescence';
 
 export default function Hero() {
-  const containerRef = useRef(null);
-  const textRef1 = useRef(null);
-  const textRef2 = useRef(null);
-  const textRef3 = useRef(null);
-  const bgRef = useRef(null);
-
   useEffect(() => {
-    // Elegant, slow scale of the background image
-    gsap.fromTo(bgRef.current, 
-      { scale: 1.1 }, 
-      { scale: 1.05, duration: 15, ease: "power1.out" }
-    );
-    
-    // Slow cinematic fade up for text
     const tl = gsap.timeline();
-    tl.delay(0.5).fromTo([textRef1.current, textRef2.current, textRef3.current], 
-      { y: 30, opacity: 0 }, 
-      { y: 0, opacity: 1, duration: 1.5, stagger: 0.3, ease: "power2.out" }
-    );
+    tl.fromTo('.hero-text', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.5, stagger: 0.3, ease: 'power4.out' });
   }, []);
 
   return (
-    <section ref={containerRef} className="relative h-screen w-full overflow-hidden flex items-center justify-center bg-[#0a0a0a]">
-      {/* Background with softer multiply overlay */}
-      <div 
-        ref={bgRef}
-        className="absolute inset-0 z-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/projects/night final copy-op-01.jpg')" }}
-      >
-        {/* Softening overlays to make text readable but keep colors beautiful */}
-        <div className="absolute inset-0 bg-[#0a0a0a]/50 mix-blend-multiply"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/60 to-[#0a0a0a]/10"></div>
+    <section
+      className="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden"
+    >
+      {/* Iridescence WebGL Background */}
+      <div className="absolute inset-0 z-0">
+        <Iridescence
+          color={[0.15, 0.3, 0.8]}
+          speed={0.8}
+          amplitude={0.1}
+          mouseReact={true}
+        />
       </div>
 
-      <div className="relative z-10 text-center px-4 max-w-5xl mx-auto flex flex-col items-center">
-        <p ref={textRef1} className="text-rose-500 uppercase tracking-[0.3em] text-sm md:text-base font-semibold mb-6">
+      {/* Hero Content */}
+      <div className="relative z-10 max-w-5xl px-6 text-center">
+        <p className="hero-text text-blue-400 uppercase tracking-[0.3em] text-xs md:text-sm font-semibold mb-8">
           Architectural Experience
         </p>
-        <h1 ref={textRef2} className="text-5xl md:text-7xl lg:text-8xl font-light tracking-tight text-white mb-8">
-          Visions Into <span className="font-semibold text-rose-600 block sm:inline">Reality.</span>
+
+        <h1 className="hero-text text-5xl md:text-8xl font-light tracking-tight text-white mb-8 leading-[1.1]">
+          Redefining the <br />
+          <span className="font-medium text-transparent bg-clip-text bg-gradient-to-br from-white via-white to-blue-500">
+            Geometry of Living.
+          </span>
         </h1>
-        <p ref={textRef3} className="text-lg md:text-xl text-neutral-400 max-w-2xl text-center font-light leading-relaxed">
-          We construct more than buildings; we choreograph space, light, and geometry to breathe life into modern environments defining tomorrow.
+
+        <p className="hero-text text-neutral-300 text-lg md:text-xl font-light max-w-2xl mx-auto leading-relaxed mb-12">
+          We craft spaces that transcend utility, creating environments <br className="hidden md:block" />
+          where structure meets emotion.
         </p>
+
+        <div className="hero-text flex flex-col md:flex-row items-center justify-center gap-6">
+          <button
+            onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+            className="group relative px-8 py-4 bg-white text-black rounded-full font-bold overflow-hidden transition-all hover:scale-105 active:scale-95"
+          >
+            <span className="relative z-10 uppercase tracking-widest text-xs">Explore Works</span>
+            <div className="absolute inset-0 bg-blue-500 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+          </button>
+
+          <button
+            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+            className="px-8 py-4 rounded-full border border-white/20 text-white hover:bg-white/10 transition-all uppercase tracking-widest text-xs font-semibold"
+          >
+            Get In Touch
+          </button>
+        </div>
       </div>
 
-      <div className="absolute bottom-12 z-10 flex flex-col items-center gap-4">
-        <span className="text-xs uppercase tracking-[0.2em] text-neutral-500">Discover</span>
-        <a href="#projects" className="text-neutral-400 hover:text-white transition-colors duration-500 w-10 h-10 rounded-full border border-neutral-800 flex items-center justify-center hover:bg-rose-600 hover:border-transparent group">
-          <ArrowDown size={18} className="group-hover:animate-bounce" />
-        </a>
+      {/* Floating Scroll Indicator */}
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 animate-bounce opacity-40">
+        <span className="text-[10px] text-white/50 uppercase tracking-[0.3em]">scroll</span>
+        <div className="w-[1px] h-12 bg-gradient-to-b from-white to-transparent"></div>
       </div>
     </section>
   );

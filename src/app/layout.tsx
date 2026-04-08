@@ -25,9 +25,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} scroll-smooth`}>
-      <body className="bg-slate-950 text-slate-50 min-h-screen flex flex-col antialiased font-sans font-feature-settings-default">
+      <body className="bg-black text-slate-50 min-h-screen flex flex-col antialiased font-sans font-feature-settings-default selection:bg-blue-600 selection:text-white">
+        {/* Spatial background gradients */}
+        <div className="glass-bg">
+          <div className="glass-blob blob-1"></div>
+          <div className="glass-blob blob-2"></div>
+          <div className="glass-blob blob-3"></div>
+        </div>
+
         <Navbar />
-        <div className="flex-grow">
+        <div className="flex-grow z-10 relative">
           {children}
         </div>
         <Footer />
